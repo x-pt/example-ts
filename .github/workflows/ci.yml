@@ -1,0 +1,70 @@
+name: CI # Continuous Integration
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    HUSKY: "0"
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
+                with:
+                    node-version-file: .node-version
+                    cache: true
+                    run-install: false
+
+            -   name: Install dependencies
+                run: pnpm install --frozen-lockfile
+
+            -   name: Check
+                run: pnpm check
+
+    build-and-test:
+        name: Node.js on ${{ matrix.os }}
+
+        strategy:
+            matrix:
+                os:
+                    - ubuntu-latest
+                    - windows-latest
+                    - macos-latest
+
+            fail-fast: false
+
+        runs-on: ${{ matrix.os }}
+
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
+                with:
+                    node-version-file: .node-version
+                    cache: true
+                    run-install: false
+
+            -   name: Install dependencies
+                run: pnpm install --frozen-lockfile
+
+            -   name: Test
+                run: pnpm test
+
+            -   name: Build
+                run: pnpm build
