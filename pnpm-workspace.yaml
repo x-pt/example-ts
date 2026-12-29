@@ -1,0 +1,7 @@
+allowBuilds:
+  "@parcel/watcher": true
+minimumReleaseAgeExclude:
+  - minimatch@11.0.21
+overrides:
+  glob: 15.0.9
+  minimatch: 11.0.21

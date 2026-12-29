@@ -1,0 +1,18 @@
+# all start with .(dot), including directories and files
+.*
+**/.*
+**/.env*
+**/*.pem
+**/*.key
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+compose.yml
+CONTRIBUTING.md
+Dockerfile
+LICENSE*
+README.md
+SECURITY.md
+coverage
+dist
+lib
+node_modules

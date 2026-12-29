@@ -1,0 +1,4 @@
+services:
+    example-ts:
+        build: .
+        image: example-ts
